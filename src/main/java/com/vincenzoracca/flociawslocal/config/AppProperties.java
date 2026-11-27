@@ -13,4 +13,5 @@ public class AppProperties {
     private boolean enableDbInitializer;
     private boolean enableOutboxV0;
     private boolean enableOutboxV1;
+    private boolean enableOutboxV2;
 }
