@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
         "floci-aws-local.enable-outbox-v2=false"
 })
 @Import(FlociConfiguration.class)
-class DbInitializerTests {
+class DbInitializerTestsIT {
 
     @Autowired
     private DynamoDbTemplate dynamoDbTemplate;

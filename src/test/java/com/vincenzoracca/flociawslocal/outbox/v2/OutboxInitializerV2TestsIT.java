@@ -29,7 +29,7 @@ import static org.mockito.Mockito.verify;
         "floci-aws-local.enable-outbox-v2=true"
 })
 @Import(FlociConfiguration.class)
-class OutboxInitializerV2Tests {
+class OutboxInitializerV2TestsIT {
 
     @Autowired
     private DynamoDbTemplate dynamoDbTemplate;

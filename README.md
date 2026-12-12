@@ -151,8 +151,8 @@ See the [Testcontainers configuration reference](https://java.testcontainers.org
 The suite includes:
 
 - [`InitializerActivationTests`](src/test/java/com/vincenzoracca/flociawslocal/config/InitializerActivationTests.java): verify activation for `true`, `false`, and missing `floci-aws-local.*` properties.
-- [`DbInitializerTests`](src/test/java/com/vincenzoracca/flociawslocal/dynamodb/DbInitializerTests.java): enable only the person initializer and verify the saved DynamoDB item.
+- [`DbInitializerTestsIT`](src/test/java/com/vincenzoracca/flociawslocal/dynamodb/DbInitializerTestsIT.java): enable only the person initializer and verify the saved DynamoDB item.
 - [`OutboxInitializerV1Tests`](src/test/java/com/vincenzoracca/flociawslocal/outbox/v1/OutboxInitializerV1Tests.java): exercise the poller with a mocked DynamoDB client and SQS template, covering pagination, due-time conditions, publication, retries, and failures.
-- [`OutboxInitializerV2Tests`](src/test/java/com/vincenzoracca/flociawslocal/outbox/v2/OutboxInitializerV2Tests.java): enable only V2, verify the persisted order and payment received through the pipe, and check that the application did not send the payment directly through `SqsTemplate`.
+- [`OutboxInitializerV2TestsIT`](src/test/java/com/vincenzoracca/flociawslocal/outbox/v2/OutboxInitializerV2TestsIT.java): enable only V2, verify the persisted order and payment received through the pipe, and check that the application did not send the payment directly through `SqsTemplate`.
 
 The `-compat` image and LocalStack-style initialization hook path (`/etc/localstack/init/ready.d/`) allow this example to use Floci in place of LocalStack. The application and test dependencies use Floci directly; no LocalStack container is required.
