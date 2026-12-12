@@ -6,7 +6,35 @@ endpoint_url=http://localhost:4566
 echo "Create SQS queue"
 aws sqs create-queue --queue-name book-event-queue --endpoint-url "$endpoint_url"
 
-echo "Create DynamoDB table"
+echo "Create DynamoDB book table"
+aws dynamodb create-table \
+    --table-name book \
+    --attribute-definitions \
+        AttributeName=isbn,AttributeType=S \
+        AttributeName=category,AttributeType=S \
+    --key-schema \
+        AttributeName=isbn,KeyType=HASH \
+    --provisioned-throughput \
+        ReadCapacityUnits=5,WriteCapacityUnits=5 \
+    --endpoint-url "$endpoint_url" \
+    --global-secondary-indexes \
+    "[
+        {
+            \"IndexName\": \"category-index\",
+            \"KeySchema\": [
+                {\"AttributeName\":\"category\",\"KeyType\":\"HASH\"}
+            ],
+            \"Projection\":{
+                \"ProjectionType\":\"ALL\"
+            },
+            \"ProvisionedThroughput\": {
+                \"ReadCapacityUnits\": 5,
+                \"WriteCapacityUnits\": 5
+            }
+        }
+    ]"
+
+echo "Create DynamoDB person table"
 aws dynamodb create-table \
     --table-name person \
     --attribute-definitions \
