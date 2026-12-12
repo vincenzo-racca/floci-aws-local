@@ -67,7 +67,7 @@ The initializers are conditional Spring components controlled by these propertie
 | `floci-aws-local.enable-outbox-v1` | `false` | Write an order and outbox event transactionally, then publish due events through a scheduled poller. |
 | `floci-aws-local.enable-outbox-v2` | `true` | Write an order and let DynamoDB Streams and EventBridge Pipes publish its payment event. |
 
-An initializer is inactive when its property is `false` or absent. The defaults above come from `application.properties`. Enable one outbox version at a time to keep the examples separate. Book messaging and Parameter Store logging run independently of these flags.
+An initializer is inactive when its property is `false` or absent. The defaults above come from `application.properties`. Enable one outbox version at a time to keep the examples separate. BookEvent messaging and Parameter Store logging run independently of these flags.
 
 The activation properties control Spring beans. The initialization script always creates the running pipe, so order inserts from V0 or V1 also reach the payment queue through the pipe. To run V0 or V1 on its own, stop the pipe before starting that example. With the Compose container running:
 

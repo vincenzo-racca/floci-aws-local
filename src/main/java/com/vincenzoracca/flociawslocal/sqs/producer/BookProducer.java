@@ -1,6 +1,6 @@
 package com.vincenzoracca.flociawslocal.sqs.producer;
 
-import com.vincenzoracca.flociawslocal.model.Book;
+import com.vincenzoracca.flociawslocal.model.BookEvent;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,13 +23,13 @@ public class BookProducer {
 
     @EventListener(ApplicationReadyEvent.class)
     public void produce() {
-        var book = new Book("isbn", "Name");
+        var book = new BookEvent("isbn", "Name");
         sqsTemplate.send(to -> to.queue("book-event-queue")
                 .payload(book)
                 .header("eventId", UUID.randomUUID().toString())
                 .delaySeconds(2)
         );
-        log.info("Book event sent to SQS queue");
+        log.info("BookEvent event sent to SQS queue");
 
 
     }
