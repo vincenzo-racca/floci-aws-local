@@ -45,8 +45,12 @@ public class DbInitializer {
         for(int i = 0; i < 30; i ++) {
             Book bookOne = new Book();
             bookOne.setIsbn(String.valueOf(i));
-            bookOne.setName("Spring Boot " + i);
-            bookOne.setCategory("fantasy");
+            bookOne.setName("Spring Boot 3 API Mastery 0" + i);
+
+            //required to have results in the query
+            bookOne.setCategory("Fantasy");
+            bookOne.setAuthorLastName(i < 10 ? "Author_0" + i : "Author_" + i);
+            bookOne.setPublisher(i < 10 ? "Publisher_0" + i : "Publisher_" + i);
 
             bookRepository.save(bookOne);
         }

@@ -4,6 +4,7 @@ import com.vincenzoracca.flociawslocal.dynamodb.DbInitializer;
 import com.vincenzoracca.flociawslocal.outbox.v0.OutboxInitializerV0;
 import com.vincenzoracca.flociawslocal.outbox.v1.OutboxInitializerV1;
 import com.vincenzoracca.flociawslocal.outbox.v2.OutboxInitializerV2;
+import com.vincenzoracca.flociawslocal.pagination.repo.BookRepository;
 import io.awspring.cloud.dynamodb.DynamoDbTemplate;
 import io.awspring.cloud.sqs.operations.SqsTemplate;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,7 @@ class InitializerActivationTests {
             .withUserConfiguration(INITIALIZERS)
             .withBean(DynamoDbTemplate.class, () -> mock(DynamoDbTemplate.class))
             .withBean(DynamoDbEnhancedClient.class, () -> mock(DynamoDbEnhancedClient.class))
+            .withBean(BookRepository.class, () -> mock(BookRepository.class))
             .withBean(SqsTemplate.class, () -> mock(SqsTemplate.class))
             .withBean(ObjectMapper.class, ObjectMapper::new);
 

@@ -12,6 +12,8 @@ aws dynamodb create-table \
     --attribute-definitions \
         AttributeName=isbn,AttributeType=S \
         AttributeName=category,AttributeType=S \
+        AttributeName=authorLastName,AttributeType=S \
+        AttributeName=publisher,AttributeType=S \
     --key-schema \
         AttributeName=isbn,KeyType=HASH \
     --provisioned-throughput \
@@ -22,7 +24,39 @@ aws dynamodb create-table \
         {
             \"IndexName\": \"category-index\",
             \"KeySchema\": [
-                {\"AttributeName\":\"category\",\"KeyType\":\"HASH\"}
+                {\"AttributeName\":\"category\",\"KeyType\":\"HASH\"},
+                {\"AttributeName\":\"publisher\",\"KeyType\":\"RANGE\"},
+                {\"AttributeName\":\"authorLastName\",\"KeyType\":\"RANGE\"}
+            ],
+            \"Projection\":{
+                \"ProjectionType\":\"ALL\"
+            },
+            \"ProvisionedThroughput\": {
+                \"ReadCapacityUnits\": 5,
+                \"WriteCapacityUnits\": 5
+            }
+        },
+        {
+            \"IndexName\": \"authorLastName-index\",
+            \"KeySchema\": [
+                {\"AttributeName\":\"authorLastName\",\"KeyType\":\"HASH\"},
+                {\"AttributeName\":\"publisher\",\"KeyType\":\"RANGE\"},
+                {\"AttributeName\":\"category\",\"KeyType\":\"RANGE\"}
+            ],
+            \"Projection\":{
+                \"ProjectionType\":\"ALL\"
+            },
+            \"ProvisionedThroughput\": {
+                \"ReadCapacityUnits\": 5,
+                \"WriteCapacityUnits\": 5
+            }
+        },
+        {
+            \"IndexName\": \"publisher-index\",
+            \"KeySchema\": [
+                {\"AttributeName\":\"publisher\",\"KeyType\":\"HASH\"},
+                {\"AttributeName\":\"category\",\"KeyType\":\"RANGE\"},
+                {\"AttributeName\":\"authorLastName\",\"KeyType\":\"RANGE\"}
             ],
             \"Projection\":{
                 \"ProjectionType\":\"ALL\"

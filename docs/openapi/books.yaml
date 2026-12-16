@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: Books API
+  version: 0.0.1-SNAPSHOT
+  description: Look up a book by ISBN or retrieve a filtered page of books.
+servers:
+  - url: http://localhost:8080
+    description: Local Spring Boot application
+paths:
+  /books:
+    get:
+      operationId: findAll
+      summary: List books
+      description: |
+        Supply at least one of `category`, `authorLastName`, or `publisher`.
+        To continue, send the cursor from the previous response with the same filters.
+      parameters:
+        - name: category
+          in: query
+          description: Book category.
+          schema:
+            type: string
+          example: Fantasy
+        - name: authorLastName
+          in: query
+          description: Author's last name.
+          schema:
+            type: string
+          example: Author_01
+        - name: publisher
+          in: query
+          description: Publisher name.
+          schema:
+            type: string
+          example: Publisher_01
+        - name: cursor
+          in: query
+          description: Opaque cursor returned by the previous page. Omit it for the first page.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum number of items evaluated for the page.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 30
+            default: 10
+      responses:
+        '200':
+          description: A page of books. The books array may be empty.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookPage'
+        '400':
+          description: |
+            The request must include at least one filter and any supplied limit must be a 32-bit integer.
+            When all three filters are omitted or blank and the limit is valid, the response body is empty.
+  /books/{isbn}:
+    get:
+      operationId: findByIsbn
+      summary: Get a book by ISBN
+      parameters:
+        - name: isbn
+          in: path
+          required: true
+          description: ISBN used as the book identifier.
+          schema:
+            type: string
+          example: '1'
+      responses:
+        '200':
+          description: The requested book.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          description: No book matches the ISBN. The response body is empty.
+components:
+  schemas:
+    Book:
+      type: object
+      required: [isbn, name, category, publisher]
+      properties:
+        isbn:
+          type: string
+        name:
+          type: string
+        authorFirstName:
+          type: string
+          nullable: true
+        authorLastName:
+          type: string
+          nullable: true
+        category:
+          type: string
+        publisher:
+          type: string
+      example:
+        isbn: '9789365898088'
+        name: Spring Boot 3 API Mastery
+        authorFirstName: Vincenzo
+        authorLastName: Racca
+        category: Computer Science
+        publisher: BPB
+    BookPage:
+      type: object
+      required: [books, cursor]
+      properties:
+        books:
+          type: array
+          items:
+            $ref: '#/components/schemas/Book'
+        cursor:
+          type: string
+          nullable: true
+          description: Opaque continuation token. A null value marks the end of pagination.

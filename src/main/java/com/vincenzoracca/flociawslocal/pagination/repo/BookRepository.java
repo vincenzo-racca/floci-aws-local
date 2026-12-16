@@ -5,13 +5,14 @@ import java.util.Optional;
 import org.jspecify.annotations.NonNull;
 
 import com.vincenzoracca.flociawslocal.dynamodb.Book;
+import com.vincenzoracca.flociawslocal.model.BookFilter;
 import com.vincenzoracca.flociawslocal.model.BookPage;
 
 public interface BookRepository {
 
     Optional<Book> findByIsbn(String isbn);
 
-    BookPage findAllByCategory(String category, String cursor);
+    BookPage findAll(BookFilter bookFilter, String cursor, int limit);
 
     void save(@NonNull Book book);
 }

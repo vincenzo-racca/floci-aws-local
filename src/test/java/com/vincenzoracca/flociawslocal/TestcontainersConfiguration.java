@@ -8,20 +8,19 @@ import org.springframework.context.annotation.Bean;
 import org.testcontainers.containers.BindMode;
 import org.testcontainers.utility.DockerImageName;
 
-
 import io.floci.testcontainers.FlociContainer;
 
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
+    static final FlociContainer FLOCI_CONTAINER = new FlociContainer(DockerImageName.parse("floci/floci:2.2.0-compat"))
+            .withFileSystemBind(Path.of("config", "init-aws.sh").toAbsolutePath().toString(),
+                    "/etc/localstack/init/ready.d/init-aws.sh", BindMode.READ_ONLY);
+
     @Bean
     @ServiceConnection
     FlociContainer flociContainer() {
-        return new FlociContainer(DockerImageName.parse("floci/floci:2.2.0-compat"))
-            .withFileSystemBind(Path.of("config", "init-aws.sh").toAbsolutePath().toString(),
-                                "/etc/localstack/init/ready.d/init-aws.sh", BindMode.READ_ONLY);
-
-
+        return FLOCI_CONTAINER;
     }
 
 }
