@@ -1,7 +1,7 @@
 services:
   aws-local:
     container_name: "floci"
-    image: floci/floci:2.2.0-compat
+    image: floci/floci:2.7.0-compat
     ports:
       - "127.0.0.1:4566:4566"            # LocalStack Gateway
       - "127.0.0.1:4510-4559:4510-4559"  # external services port range
@@ -17,7 +17,7 @@ services:
       - "/var/run/docker.sock:/var/run/docker.sock"
   floci-ui:
     container_name: "floci-ui"
-    image: floci/floci-ui:0.6.0
+    image: floci/floci-ui:0.11.0
     ports:
       - "127.0.0.1:4500:4500"
     environment:
